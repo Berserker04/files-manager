@@ -1,0 +1,16 @@
+node_modules/
+.next/
+dist/
+build/
+target/
+.mvn/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+data/
+tmp/
+playwright-report/
+test-results/

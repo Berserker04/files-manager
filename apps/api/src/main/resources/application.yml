@@ -1,0 +1,23 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: compression-api
+  codec:
+    max-in-memory-size: 1MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+compression:
+  storage-root: ${COMPRESSION_STORAGE_ROOT:./data/compressions}
+  max-file-size-bytes: ${COMPRESSION_MAX_FILE_SIZE_BYTES:2147483648}
+  retention: ${COMPRESSION_RETENTION:PT1H}
+  max-queued-jobs: ${COMPRESSION_MAX_QUEUED_JOBS:6}
+  allowed-origins: ${COMPRESSION_ALLOWED_ORIGINS:http://localhost:3000}
+  ffmpeg-binary: ${FFMPEG_BINARY:ffmpeg}
+  ffprobe-binary: ${FFPROBE_BINARY:ffprobe}

@@ -1,0 +1,29 @@
+services:
+  api:
+    build:
+      context: ./apps/api
+    environment:
+      COMPRESSION_ALLOWED_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      COMPRESSION_STORAGE_ROOT: /data/compressions
+      COMPRESSION_MAX_FILE_SIZE_BYTES: 2147483648
+      COMPRESSION_RETENTION: PT1H
+      COMPRESSION_MAX_QUEUED_JOBS: 6
+    ports:
+      - "${API_HOST_PORT:-18080}:8080"
+    volumes:
+      - compression-data:/data/compressions
+
+  web:
+    build:
+      context: ./apps/web
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://127.0.0.1:18080}
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://127.0.0.1:18080}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  compression-data:
